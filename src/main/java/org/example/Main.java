@@ -35,21 +35,37 @@ public class Main {
 
                 switch (op) {
                     case 1 -> cadastrarCliente();
+
                     case 2 -> cadastrarMotorista();
+
                     case 3 -> criarPedido();
+
                     case 4 -> atribuirPedido();
+
                     case 5 -> registrarEvento();
+
                     case 6 -> atualizarStatusEntrega();
+
                     case 7 -> listarTodasEntregas();
+
                     case 8 -> relatorioEntregasPorMotorista();
+
                     case 9 -> relatorioClientesVolume();
+
                     case 10 -> relatorioPendentesPorEstado();
+
                     case 11 -> relatorioAtrasadasPorCidade();
+
                     case 12 -> buscarPedidoPorCpfCnpj();
+
                     case 13 -> cancelarPedido();
+
                     case 14 -> excluirEntrega();
+
                     case 15 -> excluirCliente();
+
                     case 16 -> excluirMotorista();
+
                     case 0 -> {
                         System.out.println("Saindo...");
                         Sair = false;
@@ -76,7 +92,7 @@ public class Main {
 
     private static void exibirMenu() {
 
-        System.out.println("\n                    === MENU LOGÍSTICA ===");
+        System.out.println("\n═══════════════════ MENU LOGÍSTICA ══════════════════════");
         System.out.println("1 - Cadastrar Cliente                   2 - Cadastrar Motorista");
         System.out.println("3 - Criar Pedido                        4 - Atribuir Pedido a Motorista (Gerar Entrega)");
         System.out.println("5 - Registrar Evento (Histórico)        6 - Atualizar Status da Entrega");
@@ -85,13 +101,13 @@ public class Main {
         System.out.println("11 - Relatório: Atrasos por Cidade      12 - Buscar Pedido por CPF/CNPJ");
         System.out.println("13 - Cancelar Pedido                    14 - Excluir Entrega");
         System.out.println("15 - Excluir Cliente                    16 - Excluir Motorista");
-        System.out.println("0 - Sair");
+        System.out.println("0 - Sair\n");
         System.out.print("Selecione a opção: ");
 
     }
 
     private static void cadastrarCliente() throws SQLException {
-        System.out.println("\n\n\n\n--- Cadastrando - Cliente ---");
+        System.out.println("\n\n\n\n_________ Cadastrando - Cliente _________ ");
         System.out.print("Nome: "); String nome = SC.nextLine();
         System.out.print("CPF/CNPJ: "); String doc = SC.nextLine();
         System.out.print("Endereço: "); String end = SC.nextLine();
@@ -106,6 +122,7 @@ public class Main {
 
     private static void cadastrarMotorista() throws SQLException {
 
+        System.out.println("\n\n\n\n_________ Cadastrando - Motorista _________ ");
         System.out.print("Nome: "); String nome = SC.nextLine();
         System.out.print("CNH: "); String cnh = SC.nextLine();
         System.out.print("Veículo: "); String veic = SC.nextLine();
@@ -119,6 +136,7 @@ public class Main {
 
     private static void criarPedido() throws SQLException {
 
+        System.out.println("\n\n\n\n_________ Cadastrando - Pedido _________ ");
         mostrarClientesDisponiveis();
         System.out.print("ID do Cliente: "); int cliId = SC.nextInt();
         System.out.print("Volume (m³): "); double vol = SC.nextDouble();
@@ -127,12 +145,13 @@ public class Main {
 
         Pedido p = new Pedido(cliId, java.time.LocalDateTime.now(), vol, peso, StatusPedido.PENDENTE);
         pedidoService.criar(p);
-        System.out.println("Pedido criado com status PENDENTE!");
+        System.out.println("Status PENDENTE!");
 
     }
 
     private static void atribuirPedido() throws SQLException {
 
+        System.out.println("\n\n\n\n_________ Atribuindo - Pedido _________ ");
         mostrarPedidosDisponiveis();
         System.out.print("ID do Pedido: "); int pedId = SC.nextInt();
         
@@ -141,11 +160,13 @@ public class Main {
         SC.nextLine();
 
         entregaService.atribuirPedido(pedId, motId);
-        System.out.println("Entrega Iniciada! Status: EM_ROTA.");
+        System.out.println("Status do pedido: EM_ROTA.");
 
     }
 
     private static void registrarEvento() throws SQLException {
+
+        System.out.println("\n\n\n\n_________ Registrar - Evento _________"); 
 
         mostrarEntregasDisponiveis();
         System.out.print("ID da Entrega: "); int entId = SC.nextInt();
@@ -153,16 +174,17 @@ public class Main {
         System.out.print("Descrição do Evento: "); String desc = SC.nextLine();
 
         historicoService.registrarEvento(entId, desc);
-        System.out.println("Evento adicionado ao histórico.");
+        System.out.println("Evento adicionado.");
 
     }
 
     private static void atualizarStatusEntrega() throws SQLException {
 
+        System.out.println("\n\n\n\n_________ Atualizar - Status_Entrega _________"); 
         mostrarEntregasDisponiveis();
         System.out.print("ID da Entrega: "); int entId = SC.nextInt();
         SC.nextLine();
-        System.out.print("Novo Status (EM_ROTA, ENTREGUE, ATRASADA): "); 
+        System.out.print("Digite o novo Status (EM_ROTA, ENTREGUE, ATRASADA): "); 
         String statusInput = SC.nextLine();
 
         StatusEntrega statusEnum = StatusEntrega.fromDesc(statusInput);
@@ -170,7 +192,7 @@ public class Main {
         if (statusEnum != null) {
 
             entregaService.atualizarStatus(entId, statusEnum);
-            System.out.println("Status da entrega modificado!");
+            System.out.println("Status da entrega alterado!");
 
         } else {
 
